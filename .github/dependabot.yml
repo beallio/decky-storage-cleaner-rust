@@ -1,4 +1,4 @@
-# Weekly grouped update PRs. The audit workflow catches advisories daily in between.
+# Weekly grouped update PRs. Dependabot security updates (repo setting) open a PR as soon as an advisory lands; the audit workflow also checks daily.
 version: 2
 updates:
   - package-ecosystem: "cargo"
