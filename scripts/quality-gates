@@ -29,6 +29,7 @@ if ! cmp -s main.py "$(dirname "$sdk_manifest")/shim/main.py"; then
 fi
 
 pnpm typecheck
+pnpm test:frontend
 # Fails on a known vulnerability in JavaScript that ships in the plugin. CI also runs cargo-deny.
 pnpm audit --prod
 pnpm package

@@ -3,14 +3,14 @@
 Storage Cleaner (Rust) shows how much space each game's **shader cache** and **compatibility data** use on your Steam Deck, and lets you clear them. This can free a lot of the "Other" storage that Steam shows.
 
 - **Shader cache** is graphics data that a game builds the first time it runs. If you delete it, Steam builds it again, so the game can stutter a little the next time you play it.
-- **Compatibility data** is the Windows environment (Proton "prefix") that Steam makes for each Windows game. If you delete it, Steam makes it again. **Some games keep their save files here.** If a game does not use Steam Cloud saves, deleting its compatibility data can delete your saves. The plugin shows a red warning for these games.
+- **Compatibility data** is the Windows environment (Proton "prefix") that Steam makes for each Windows game. If you delete it, Steam makes it again. **Some games keep their save files here.** If a game does not use Steam Cloud saves, deleting its compatibility data can delete your saves. The plugin marks these games with "⚠ Steam Cloud sync unconfirmed".
 
-This is a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci/decky-storage-cleaner) with a fast native backend. It works with the standard [Decky Loader](https://decky.xyz/) and with the Rust edition of Decky Loader. It is a separate plugin: if you have the original Storage Cleaner, uninstall it first so that you do not have two copies in the menu.
+This is a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci/decky-storage-cleaner) with a fast native backend. It works with the standard [Decky Loader](https://decky.xyz/) and with the Rust edition of Decky Loader. It is a separate plugin: if you have the original Storage Cleaner, uninstall it first so that you do not have two copies.
 
 <p>
-  <img src="assets/Screenshot-1.png" alt="Shader cache section with its total size and games grouped as installed and not installed" width="32%">
-  <img src="assets/Screenshot-2.png" alt="Compatibility data section with a cloud-save warning and a non-Steam shortcut" width="32%">
-  <img src="assets/Screenshot-3.png" alt="Non-Steam shortcut with a cloud-save warning, and the Clear All and Clear Not Installed buttons" width="32%">
+  <img src="assets/Screenshot-1.png" alt="Top of the Storage Cleaner page with the usage bar and legend" width="32%">
+  <img src="assets/Screenshot-2.png" alt="Items list with the sort control and game pictures" width="32%">
+  <img src="assets/Screenshot-3.png" alt="Compatibility data section" width="32%">
 </p>
 
 ## Install
@@ -23,18 +23,23 @@ This is a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci
 
 ## Use
 
-1. Press the Quick Access button, open the Decky tab, and select **Storage Cleaner (Rust)**.
-2. Each section shows the total size and a list of games, with the size of each game. Games are in three groups: **STEAM** (installed Steam games), **STEAM (NOT INSTALLED)** (data left behind by Steam games that you uninstalled), and **NON-STEAM** (shortcuts that you added to Steam).
-3. Select games and press **Clear Selected**, press **Clear Not Installed** to clear only the games in the "not installed" group, or press **Clear All** to clear every game in the list. Each action asks you to confirm before it deletes anything.
+1. Press the Steam button, open **Settings**, and select **Storage Cleaner** in the list on the left (below **Developer**, near the bottom). The plugin is not in the Quick Access menu.
+2. Each section looks like Steam's **Storage** page.
+   - At the top, you see the folder, the number of listed games, and their total size. A coloured bar shows the five games that use the most space. **Other** groups the remaining games. The legend below the bar shows the names and sizes.
+   - Next are three **Clear** rows: **All games**, **Not installed**, and **Selected**. Each row shows the number of games and how much space their data uses.
+   - **Items** shows the number of games in the list. Use the menu to sort by **Size on Disk** (largest first), **Name**, or **Install status**. The button next to the menu reverses the order.
+   - Each game shows its name, size, and picture if available. A small line below the name can show **Not installed**, **Non-Steam**, or a save warning.
+3. Press **A** on a game to select it. Press **X** on any game in that section to clear the selected games' data. Or use the **Clear** button in one of the three rows. The plugin shows how much space you will free and asks you to confirm before it deletes anything.
 
-Only games that Steam knows by name are listed, so only those are cleared. Compatibility data of a game that is not installed can still hold your saves; check the red warnings before you clear it.
+Only games that Steam knows by name are listed, so only those are cleared. Compatibility data of a game that is not installed can still hold your saves. Check the save warnings before you clear it.
 
 ## Troubleshooting
 
 - **A game is not in the list:** Steam does not know a name for that folder (for example, an uninstalled non-Steam shortcut). The plugin does not touch these folders.
 - **"Could not clear" message:** the message shows the reason for each game, for example a folder that was not a normal folder or a file that the plugin had no permission to delete.
 - **The list stays empty or keeps loading:** restart Steam, or reinstall the plugin.
-- **Two Storage Cleaner entries in the Decky menu:** the original plugin is still installed. Uninstall the one without "(Rust)".
+- **No Storage Cleaner page in Settings:** restart Steam. If the page is still missing, a Steam update may have changed the Settings menu; report it as an issue.
+- **A Storage Cleaner entry in the Decky Quick Access menu:** the original plugin is still installed. Uninstall it, because this plugin has no Quick Access entry.
 
 ## Credits
 
