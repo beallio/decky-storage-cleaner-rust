@@ -5,12 +5,14 @@ Storage Cleaner (Rust) shows how much space each game's **shader cache** and **c
 - **Shader cache** is graphics data that a game builds the first time it runs. If you delete it, Steam builds it again, so the game can stutter a little the next time you play it.
 - **Compatibility data** is the Windows environment (Proton "prefix") that Steam makes for each Windows game. If you delete it, Steam makes it again. **Some games keep their save files here.** If a game does not use Steam Cloud saves, deleting its compatibility data can delete your saves. The plugin marks these games with "⚠ Steam Cloud sync unconfirmed".
 
-This is a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci/decky-storage-cleaner) with a fast native backend. It works with the standard [Decky Loader](https://decky.xyz/) and with the Rust edition of Decky Loader. It is a separate plugin: if you have the original Storage Cleaner, uninstall it first so that you do not have two copies.
+It started as a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci/decky-storage-cleaner) with a fast native backend. It works with the standard [Decky Loader](https://decky.xyz/) and with the Rust edition of Decky Loader. It is a separate plugin: if you have the original Storage Cleaner, uninstall it first so that you do not have two copies.
+
+Since version 0.2.0 it is its own project (a "hard fork"): it gets its own updates and new features, and changes to the original plugin are not copied over. Thanks to Matt Carlucci for the original plugin.
 
 <p>
-  <img src="assets/Screenshot-1.png" alt="Top of the Storage Cleaner page: the section text, the Clear rows, then the usage bar and legend" width="32%">
-  <img src="assets/Screenshot-2.png" alt="Items list with game pictures, then the Compatibility Data heading and its text" width="32%">
-  <img src="assets/Screenshot-3.png" alt="Compatibility data section" width="32%">
+  <img src="assets/Screenshot-1.png" alt="Shader Cache section: the description, the three Clear rows, and the usage bar with its legend" width="32%">
+  <img src="assets/Screenshot-2.png" alt="Shader cache items sorted by Size on Disk, with one game selected and the X Clear Selected button hint" width="32%">
+  <img src="assets/Screenshot-3.png" alt="Compatibility Data section: the save warning text, the Clear rows, the usage bar, and the items list" width="32%">
 </p>
 
 ## Install
@@ -43,4 +45,4 @@ Only games that Steam knows by name are listed, so only those are cleared. Compa
 
 ## Credits
 
-Original plugin by [Matt Carlucci](https://github.com/mcarlucci/decky-storage-cleaner). Native port by [beallio](https://github.com/beallio). Developer notes are in [DEVELOPMENT.md](DEVELOPMENT.md).
+Original plugin by [Matt Carlucci](https://github.com/mcarlucci/decky-storage-cleaner). Rust rewrite and hard fork by [beallio](https://github.com/beallio). Developer notes are in [DEVELOPMENT.md](DEVELOPMENT.md).

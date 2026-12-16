@@ -1,5 +1,11 @@
 # Development
 
+## Project History
+
+Storage Cleaner (Rust) started as a fork of [mcarlucci/decky-storage-cleaner](https://github.com/mcarlucci/decky-storage-cleaner) at version 1.4.0. Releases `0.1.0` to `0.1.3` replaced the Python backend with a native Rust backend, and `0.2.0` moved the UI from the Quick Access menu into Steam's Settings.
+
+From version 0.2.0, this project is a hard fork. Development and releases are independent, and changes from the original project are not tracked or merged. The original copyright and the GPLv3 license stay in effect (see `LICENSE`), and `plugin.json` and `package.json` keep the credit "original by Matt Carlucci".
+
 ## Layout
 
 | Path | Purpose |
@@ -51,6 +57,8 @@ The frontend shows only apps that Steam can name. It asks for app details only w
 
 To build against a local `decky-loader` checkout, uncomment the `[patch]` section in `backend-rust/Cargo.toml`.
 
-## Release
+## Versioning and Release
+
+Versions use plain [Semantic Versioning](https://semver.org/) (`X.Y.Z`) and do not follow the original plugin's version numbers. The Release workflow builds only `vX.Y.Z` tags.
 
 Set `version` in `package.json` and `backend-rust/Cargo.toml` (`scripts/quality-gates` fails if they differ), then push a `vX.Y.Z` tag. The Release workflow runs the quality gates and attaches the ZIP and its SHA-256 to a GitHub Release.
