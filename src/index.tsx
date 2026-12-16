@@ -174,13 +174,12 @@ const Usage: FC<{ kind: Kind; games: Game[] | null; error: string | null }> = ({
           </div>
         </>
       )}
-      <div style={{ color: "#8b929a", fontSize: 14, lineHeight: "20px", marginTop: 4 }}>{SECTIONS[kind].description}</div>
     </div>
   );
 };
 
 const CacheSection: FC<{ kind: Kind }> = ({ kind }) => {
-  const { title } = SECTIONS[kind];
+  const { title, description } = SECTIONS[kind];
   const isCompat = kind === "compatdata";
   const [games, setGames] = useState<Game[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -338,6 +337,7 @@ const CacheSection: FC<{ kind: Kind }> = ({ kind }) => {
   return (
     <DialogControlsSection ref={section}>
       <div className="SettingsDialogSubHeader">{title}</div>
+      <div style={{ color: "#8b929a", fontSize: 14, lineHeight: "20px", marginBottom: 8 }}>{description}</div>
       {error !== null ? (
         <Field label="Could not scan" description={error}>
           <DialogButton onClick={refresh}>Try Again</DialogButton>

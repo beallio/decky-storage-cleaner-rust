@@ -8,8 +8,8 @@ Storage Cleaner (Rust) shows how much space each game's **shader cache** and **c
 This is a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci/decky-storage-cleaner) with a fast native backend. It works with the standard [Decky Loader](https://decky.xyz/) and with the Rust edition of Decky Loader. It is a separate plugin: if you have the original Storage Cleaner, uninstall it first so that you do not have two copies.
 
 <p>
-  <img src="assets/Screenshot-1.png" alt="Top of the Storage Cleaner page: the Clear rows, then the usage bar and legend" width="32%">
-  <img src="assets/Screenshot-2.png" alt="Items list with the sort control and game pictures" width="32%">
+  <img src="assets/Screenshot-1.png" alt="Top of the Storage Cleaner page: the section text, the Clear rows, then the usage bar and legend" width="32%">
+  <img src="assets/Screenshot-2.png" alt="Items list with game pictures, then the Compatibility Data heading and its text" width="32%">
   <img src="assets/Screenshot-3.png" alt="Compatibility data section" width="32%">
 </p>
 
