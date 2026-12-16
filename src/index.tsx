@@ -275,7 +275,9 @@ const CacheSection: FC<{ kind: Kind }> = ({ kind }) => {
   }
 
   function clearRow(which: ClearAction, label: string, list: Game[]) {
-    let detail = summary(list, which === "selected" ? "None selected" : "None");
+    let detail = games === null
+      ? "Scanning…"
+      : summary(list, which === "selected" ? "None selected" : "None");
     if (which === "all" && isCompat) {
       const count = list.reduce((n, game) => game.is_not_steam_cloud_supported ? n + 1 : n, 0);
       if (count) detail += ` · ⚠ ${count} without confirmed Steam Cloud sync`;
@@ -342,12 +344,12 @@ const CacheSection: FC<{ kind: Kind }> = ({ kind }) => {
         <Field label="Could not scan" description={error}>
           <DialogButton onClick={refresh}>Try Again</DialogButton>
         </Field>
-      ) : games === null ? null : games.length === 0 ? (
+      ) : games?.length === 0 ? (
         <Field label="Nothing to clear" focusable />
       ) : (
         <>
-          {clearRow("all", "All games", games)}
-          {clearRow("uninstalled", "Not installed", games.filter(game => game.group === "uninstalled"))}
+          {clearRow("all", "All games", games ?? [])}
+          {clearRow("uninstalled", "Not installed", games?.filter(game => game.group === "uninstalled") ?? [])}
           {clearRow("selected", "Selected", chosen)}
         </>
       )}
