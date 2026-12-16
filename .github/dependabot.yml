@@ -19,9 +19,18 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "build(deps)"
+    ignore:
+      # Types must match the React that Steam ships; bump by hand with the runtime.
+      - dependency-name: "@types/react*"
+        update-types: ["version-update:semver-major"]
+    # Majors outside these groups arrive as their own PRs, so they cannot block routine updates.
     groups:
+      # @decky/api depends on @decky/ui; mixed versions clash on the shared Steam types.
+      decky:
+        patterns: ["@decky/*"]
       npm:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
