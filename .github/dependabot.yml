@@ -1,4 +1,4 @@
-# Weekly grouped update PRs. Dependabot security updates (repo setting) open a PR as soon as an advisory lands; the audit workflow also checks daily.
+# Weekly grouped update PRs. Security updates (repo setting) cover GitHub advisories only; the daily cargo-deny audit catches RustSec-only advisories and yanked crates.
 version: 2
 updates:
   - package-ecosystem: "cargo"
