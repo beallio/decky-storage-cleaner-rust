@@ -219,10 +219,15 @@ const CacheSection: FC<{ kind: Kind }> = ({ kind }) => {
     setError(null);
     try {
       const list = await loadGames(kind);
-      if (mounted.current) setGames(list);
+      if (!mounted.current) return;
+      // A Clear button focused during the scan disappears when the result is empty.
+      rememberFocus();
+      setGames(list);
     } catch (e) {
       console.error(e);
-      if (mounted.current) setError(e instanceof Error ? e.message : String(e));
+      if (!mounted.current) return;
+      rememberFocus();
+      setError(e instanceof Error ? e.message : String(e));
     }
   }
 
