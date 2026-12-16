@@ -9,15 +9,15 @@ importers:
   .:
     dependencies:
       '@decky/api':
-        specifier: ^1.1.2
-        version: 1.1.2
+        specifier: ^1.2.0
+        version: 1.2.0
       react-icons:
         specifier: ^5.7.0
         version: 5.7.0(react@18.3.1)
     devDependencies:
       '@decky/ui':
-        specifier: ^4.8.0
-        version: 4.8.0
+        specifier: ^5.0.4
+        version: 5.0.4
       '@types/react':
         specifier: 18.3.32
         version: 18.3.32
@@ -33,11 +33,11 @@ importers:
 
 packages:
 
-  '@decky/api@1.1.2':
-    resolution: {integrity: sha512-lTMqRpHOrGTCyH2c1jJvkmWhOq2dcnX5/ioHbfCVmyQOBik1OM1BnzF1uROsnNDC5GkRvl3J/ATqYp6vhYpRqw==}
+  '@decky/api@1.2.0':
+    resolution: {integrity: sha512-QT+kayqA32YQQNgGwqqoRZ2iAfmdyYa9BgCtpGojyPn/QdhGxG9Lu4+EVek9ZI2CC7ppWgvsoh+sOe1Hodzg4w==}
 
-  '@decky/ui@4.8.0':
-    resolution: {integrity: sha512-PITTeVIyITTkQxAh3nQ/I+QFvDPTjDMwgAZ0bnAq9vMwmVrL2s5S2oDUIiV84Ux9bZL7rF2VVoR7feM2ErSjIg==}
+  '@decky/ui@5.0.4':
+    resolution: {integrity: sha512-DAqNvxRCJRVymSIjSXoods3JO/H0d2o8+Xe9FP8GWvlXaoOUrkHs7mI2tpa5/tmrwTMIEnw5hFTNpzUMc2trgQ==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -357,9 +357,11 @@ packages:
 
 snapshots:
 
-  '@decky/api@1.1.2': {}
+  '@decky/api@1.2.0':
+    dependencies:
+      '@decky/ui': 5.0.4
 
-  '@decky/ui@4.8.0': {}
+  '@decky/ui@5.0.4': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
