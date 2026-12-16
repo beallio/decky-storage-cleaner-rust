@@ -8,7 +8,7 @@ Storage Cleaner (Rust) shows how much space each game's **shader cache** and **c
 This is a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci/decky-storage-cleaner) with a fast native backend. It works with the standard [Decky Loader](https://decky.xyz/) and with the Rust edition of Decky Loader. It is a separate plugin: if you have the original Storage Cleaner, uninstall it first so that you do not have two copies.
 
 <p>
-  <img src="assets/Screenshot-1.png" alt="Top of the Storage Cleaner page with the usage bar and legend" width="32%">
+  <img src="assets/Screenshot-1.png" alt="Top of the Storage Cleaner page: the Clear rows, then the usage bar and legend" width="32%">
   <img src="assets/Screenshot-2.png" alt="Items list with the sort control and game pictures" width="32%">
   <img src="assets/Screenshot-3.png" alt="Compatibility data section" width="32%">
 </p>
@@ -25,8 +25,8 @@ This is a port of Matt Carlucci's [Storage Cleaner](https://github.com/mcarlucci
 
 1. Press the Steam button, open **Settings**, and select **Storage Cleaner** in the list on the left (below **Developer**, near the bottom). The plugin is not in the Quick Access menu.
 2. Each section looks like Steam's **Storage** page.
-   - At the top, you see the folder, the number of listed games, and their total size. A coloured bar shows the five games that use the most space. **Other** groups the remaining games. The legend below the bar shows the names and sizes.
-   - Next are three **Clear** rows: **All games**, **Not installed**, and **Selected**. Each row shows the number of games and how much space their data uses.
+   - At the top are three **Clear** rows: **All games**, **Not installed**, and **Selected**. Each row shows the number of games and how much space their data uses.
+   - Below them, you see the folder, the number of listed games, and their total size. A coloured bar shows the five games that use the most space. **Other** groups the remaining games. The legend below the bar shows the names and sizes.
    - **Items** shows the number of games in the list. Use the menu to sort by **Size on Disk** (largest first), **Name**, or **Install status**. The button next to the menu reverses the order.
    - Each game shows its name, size, and picture if available. A small line below the name can show **Not installed**, **Non-Steam**, or a save warning.
 3. Press **A** on a game to select it. Press **X** on any game in that section to clear the selected games' data. Or use the **Clear** button in one of the three rows. The plugin shows how much space you will free and asks you to confirm before it deletes anything.

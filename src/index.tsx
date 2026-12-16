@@ -150,7 +150,7 @@ const Usage: FC<{ kind: Kind; games: Game[] | null; error: string | null }> = ({
   const parts = useMemo(() => games ? segments(games) : [], [games]);
   const total = parts.reduce((sum, part) => sum + part.bytes, 0);
   return (
-    <div style={{ padding: "0 8px" }}>
+    <div style={{ padding: "16px 8px 0" }}>
       <div style={{ ...micro, color: "#67707b", marginBottom: 4 }}>
         ~/.steam/steam/steamapps/{kind} · {error !== null ? "Unknown" : games === null ? "Scanning…" : `${gamesLabel(games.length)} · ${formatBytes(total)}`}
       </div>
@@ -338,7 +338,6 @@ const CacheSection: FC<{ kind: Kind }> = ({ kind }) => {
   return (
     <DialogControlsSection ref={section}>
       <div className="SettingsDialogSubHeader">{title}</div>
-      <Usage kind={kind} games={games} error={error} />
       {error !== null ? (
         <Field label="Could not scan" description={error}>
           <DialogButton onClick={refresh}>Try Again</DialogButton>
@@ -350,6 +349,12 @@ const CacheSection: FC<{ kind: Kind }> = ({ kind }) => {
           {clearRow("all", "All games", games)}
           {clearRow("uninstalled", "Not installed", games.filter(game => game.group === "uninstalled"))}
           {clearRow("selected", "Selected", chosen)}
+        </>
+      )}
+      {/* Like Steam's Storage page: the usage bar sits between the actions and the item list. */}
+      <Usage kind={kind} games={games} error={error} />
+      {error === null && games !== null && games.length > 0 && (
+        <>
           <div className="sc-look-heading">
             Items <span style={{ marginInlineStart: 8, color: "#8b929a" }}>{games.length}</span>
             <div style={{ height: 2, flex: 1, marginInline: 10, background: "rgba(103,112,123,.3)" }} />
