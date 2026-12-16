@@ -8,7 +8,7 @@ import {
   ErrorBoundary,
   Field,
   Focusable,
-  type SteamAppOverview,
+  type IAppOverview,
   showModal
 } from "@decky/ui";
 import { FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -93,11 +93,9 @@ export function clearDialog(title: string, list: Game[], isCompat: boolean, onOK
   );
 }
 
-function artwork(overview: SteamAppOverview): string[] {
+function artwork(overview: IAppOverview): string[] {
   if (overview.BIsShortcut()) return window.appStore.GetCustomLandcapeImageURLs?.(overview) ?? [];
-  const store = window.appDetailsStore as Window["appDetailsStore"] & {
-    GetHeaderImages?(app: SteamAppOverview): string[];
-  };
+  const store = window.appDetailsStore;
   return store?.GetHeaderImages?.(overview) ?? [];
 }
 
@@ -126,7 +124,8 @@ async function loadGames(kind: Kind): Promise<Game[]> {
   // Every app that Steam names in the library has an overview, so ask only for those.
   const known = entries.flatMap(entry => {
     const overview = entry.bytes ? window.appStore.GetAppOverviewByAppID(parseInt(entry.appid)) : null;
-    return overview ? [{ entry, overview }] : [];
+    // Steam returns a live IAppOverview with BIsShortcut(), but Decky types the lookup as its base type.
+    return overview ? [{ entry, overview: overview as IAppOverview }] : [];
   });
   const details = await Promise.all(known.map(({ entry }) => getAppDetails(parseInt(entry.appid))));
   return sortGames(known.flatMap(({ entry, overview }, i) => {
