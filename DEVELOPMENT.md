@@ -57,6 +57,14 @@ The frontend shows only apps that Steam can name. It asks for app details only w
 
 To build against a local `decky-loader` checkout, uncomment the `[patch]` section in `backend-rust/Cargo.toml`.
 
+## Pull request test builds
+
+Users of [beallio's Decky Loader fork](https://github.com/beallio/decky-loader) can install a build of an open pull request from **Settings > Testing**.
+
+- `ci.yml` gives each pull request build the version `X.Y.Z-dev.pr<number>.g<commit>`. `publish-pr-build.yml` then puts it in the `pr-builds` prerelease and removes it when the pull request closes.
+- A pull request from a fork needs approval of its exact commit: review the full change, then run **Publish PR Build** by hand with the number and the commit.
+- `.github/scripts/publish_pr_build.py` is an unchanged copy of the Decky Loader template. See the [setup guide](https://github.com/beallio/decky-loader/blob/main/docs/guides/plugin-pr-builds.md) for updates and problems.
+
 ## Versioning and Release
 
 Versions use plain [Semantic Versioning](https://semver.org/) (`X.Y.Z`) and do not follow the original plugin's version numbers. The Release workflow builds only `vX.Y.Z` tags.
